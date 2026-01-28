@@ -1,0 +1,64 @@
+/* Модальные окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: $z-modal-backdrop;
+    align-items: center;
+    justify-content: center;
+    
+    &.show {
+        display: flex;
+    }
+}
+
+.modal-content {
+    background: white;
+    border-radius: $border-radius-lg;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: $shadow-xl;
+}
+
+.modal-header {
+    padding: $spacing-lg;
+    border-bottom: 1px solid $gray-lighter;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    h3 {
+        margin: 0;
+        color: $dark-color;
+    }
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: $font-size-xl;
+    cursor: pointer;
+    color: $gray;
+    
+    &:hover {
+        color: $dark-color;
+    }
+}
+
+.modal-body {
+    padding: $spacing-lg;
+}
+
+.modal-footer {
+    padding: $spacing-lg;
+    border-top: 1px solid $gray-lighter;
+    display: flex;
+    gap: $spacing-sm;
+    justify-content: flex-end;
+}

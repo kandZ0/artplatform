@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+@use '../base/variables' as vars;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: vars.$spacing-sm;
+    padding: vars.$spacing-sm vars.$spacing-lg;
+    border-radius: vars.$border-radius;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.btn-primary {
+    background: vars.$gradient-primary;
+    color: vars.$white;
+    
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: vars.$shadow-md;
+    }
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: vars.$primary-color;
+    color: vars.$primary-color;
+    
+    &:hover:not(:disabled) {
+        background: rgba(vars.$primary-color, 0.1);
+    }
+}
+
+.btn-premium {
+    background: vars.$gradient-premium;
+    color: vars.$white;
+    font-weight: 600;
+    
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 94, 98, 0.3);
+    }
+}
+
+.btn-danger {
+    background: vars.$error-color;
+    color: vars.$white;
+    
+    &:hover:not(:disabled) {
+        background: darken(vars.$error-color, 10%);
+    }
+}
+
+.btn-sm {
+    padding: vars.$spacing-xs vars.$spacing-md;
+    font-size: vars.$font-size-sm;
+}
+
+.btn-lg {
+    padding: vars.$spacing-md vars.$spacing-xl;
+    font-size: vars.$font-size-lg;
+}
+
+.btn-block {
+    width: 100%;
+}

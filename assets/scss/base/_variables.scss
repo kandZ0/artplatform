@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Variables
+   ========================================================================== */
+
+// Colors
+$primary-color: #6c63ff !default;
+$primary-dark: #554fd8 !default;
+$primary-light: #a5a1ff !default;
+$secondary-color: #ff6584 !default;
+$secondary-dark: #e04a68 !default;
+$accent-color: #36d1dc !default;
+$accent-dark: #2ab7c1 !default;
+
+// Neutral
+$dark-color: #1a1a2e !default;
+$dark-light: #2d3047 !default;
+$gray-dark: #4a4a68 !default;
+$gray: #8a8aa3 !default;
+$gray-light: #c5c5d3 !default;
+$gray-lighter: #e9e9f0 !default;
+$white: #ffffff !default;
+
+// Status
+$success-color: #4caf50 !default;
+$warning-color: #ff9800 !default;
+$error-color: #f44336 !default;
+$info-color: #2196f3 !default;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, $primary-color, $accent-color) !default;
+$gradient-dark: linear-gradient(135deg, $dark-color, $dark-light) !default;
+$gradient-premium: linear-gradient(135deg, #ff9a00, #ff5e62) !default;
+
+// Shadows
+$shadow-sm: 0 2px 4px rgba(0,0,0,0.05) !default;
+$shadow-md: 0 4px 12px rgba(0,0,0,0.1) !default;
+$shadow-lg: 0 8px 24px rgba(0,0,0,0.15) !default;
+
+// Borders
+$border-radius-sm: 4px !default;
+$border-radius: 8px !default;
+$border-radius-lg: 12px !default;
+$border-radius-xl: 16px !default;
+
+// Typography
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !default;
+$font-family-heading: 'Montserrat', $font-family-base !default;
+
+$font-size-xs: 0.75rem !default;
+$font-size-sm: 0.875rem !default;
+$font-size-base: 1rem !default;
+$font-size-lg: 1.25rem !default;
+$font-size-xl: 1.5rem !default;
+$font-size-2xl: 2rem !default;
+
+// Spacing
+$spacing-xs: 0.25rem !default;
+$spacing-sm: 0.5rem !default;
+$spacing-md: 1rem !default;
+$spacing-lg: 1.5rem !default;
+$spacing-xl: 2rem !default;
+
+// Breakpoints
+$breakpoint-sm: 576px !default;
+$breakpoint-md: 768px !default;
+$breakpoint-lg: 992px !default;
+$breakpoint-xl: 1200px !default;
+
+// Z-index
+$z-dropdown: 1000 !default;
+$z-modal: 1050 !default;

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Index file для forward переменных
+   ========================================================================== */
+
+// Базовые
+@forward 'base/variables';
+@forward 'base/mixins';
+@forward 'base/reset';
+@forward 'base/typography';
+
+// Компоненты
+@forward 'components/buttons';
+@forward 'components/cards';
+@forward 'components/forms';
+@forward 'components/navigation';
+@forward 'components/comments';
+@forward 'components/modal';
+@forward 'components/shop-items';
+
+// Страницы
+@forward 'pages/feed';
+@forward 'pages/profile';
+@forward 'pages/portfolio';
+@forward 'pages/customization';
+@forward 'pages/shop';
+@forward 'pages/subscription';
+@forward 'pages/artwork-view';

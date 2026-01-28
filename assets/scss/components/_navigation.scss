@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.navbar {
+    background: $white;
+    box-shadow: $shadow-sm;
+    position: sticky;
+    top: 0;
+    z-index: $z-dropdown;
+    
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $spacing-md 20px;
+        height: 70px;
+    }
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $dark-color;
+    
+    .logo-icon {
+        font-size: $font-size-2xl;
+    }
+    
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+.navbar-search {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 $spacing-xl;
+    
+    @media (max-width: $breakpoint-md) {
+        display: none;
+    }
+}
+
+.search-input {
+    width: 100%;
+    padding: $spacing-sm $spacing-lg;
+    border: 1px solid $gray-light;
+    border-radius: $border-radius;
+    background: $white;
+    
+    &:focus {
+        border-color: $primary-color;
+        outline: none;
+    }
+}
+
+.navbar-nav {
+    display: flex;
+    gap: $spacing-lg;
+    
+    .nav-item {
+        position: relative;
+        
+        &.active {
+            .nav-link {
+                color: $primary-color;
+                
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -8px;
+                    left: 0;
+                    right: 0;
+                    height: 3px;
+                    background: $gradient-primary;
+                    border-radius: 2px;
+                }
+            }
+        }
+    }
+    
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        padding: $spacing-sm;
+        font-weight: 500;
+        color: $gray-dark;
+        
+        &:hover {
+            color: $primary-color;
+        }
+    }
+    
+    .badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: $secondary-color;
+        color: $white;
+        font-size: $font-size-xs;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(50%, -50%);
+    }
+}
+
+.user-menu {
+    position: relative;
+    
+    &:hover {
+        .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+}
+
+.user-avatar {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 48px;
+    
+    .avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid $gray-lighter;
+        transition: border-color 0.3s ease;
+    }
+    
+    &:hover .avatar-img {
+        border-color: $primary-color;
+    }
+    
+    .subscription-badge {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        background: $gradient-premium;
+        color: $white;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-xs;
+        border: 2px solid $white;
+    }
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    background: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-lg;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: $z-dropdown;
+    
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-md $spacing-lg;
+        color: $gray-dark;
+        
+        &:hover {
+            background: $gray-lighter;
+            color: $primary-color;
+        }
+    }
+    
+    .dropdown-divider {
+        height: 1px;
+        background: $gray-lighter;
+        margin: $spacing-sm 0;
+    }
+}
+
+.auth-buttons {
+    display: flex;
+    gap: $spacing-sm;
+}

@@ -1,0 +1,112 @@
+/* Comments styles */
+.comments-section {
+    margin-top: $spacing-xl;
+}
+
+.comment-form {
+    margin-bottom: $spacing-xl;
+    
+    .comment-input {
+        @include form-input;
+        min-height: 100px;
+        margin-bottom: $spacing-md;
+    }
+}
+
+.comment {
+    padding: $spacing-lg;
+    background: $white;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-lg;
+    box-shadow: $shadow-sm;
+    
+    &.reply {
+        margin-left: $spacing-xl;
+        background: $gray-lighter;
+        
+        @include respond-to(md) {
+            margin-left: $spacing-lg;
+        }
+    }
+    
+    .comment-header {
+        @include flex-between;
+        margin-bottom: $spacing-md;
+    }
+    
+    .comment-author {
+        @include flex-center;
+        gap: $spacing-sm;
+    }
+    
+    .author-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .author-info {
+        .author-name {
+            font-weight: $font-weight-semibold;
+            color: $dark-color;
+        }
+        
+        .comment-date {
+            font-size: $font-size-xs;
+            color: $gray;
+        }
+    }
+    
+    .comment-actions {
+        display: flex;
+        gap: $spacing-sm;
+        
+        .action-btn {
+            @include button-ghost;
+            padding: $spacing-xs;
+            font-size: $font-size-sm;
+            
+            &:hover {
+                color: $primary-color;
+            }
+        }
+    }
+    
+    .comment-content {
+        color: $dark-color;
+        line-height: 1.6;
+        margin-bottom: $spacing-md;
+    }
+    
+    .comment-footer {
+        @include flex-between;
+        
+        .reply-btn {
+            @include button-ghost;
+            padding: $spacing-xs $spacing-sm;
+            font-size: $font-size-sm;
+            
+            &:hover {
+                color: $primary-color;
+            }
+        }
+    }
+}
+
+.load-more-comments {
+    text-align: center;
+    margin-top: $spacing-xl;
+    
+    .load-more-btn {
+        @include button-outline;
+    }
+}
+
+.no-comments {
+    text-align: center;
+    padding: $spacing-xl;
+    color: $gray;
+    background: $gray-lighter;
+    border-radius: $border-radius-lg;
+}

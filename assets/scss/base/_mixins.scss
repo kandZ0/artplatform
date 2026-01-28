@@ -1,0 +1,136 @@
+/* Media queries mixins */
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == sm {
+        @media (min-width: $breakpoint-sm) { @content; }
+    } @else if $breakpoint == md {
+        @media (min-width: $breakpoint-md) { @content; }
+    } @else if $breakpoint == lg {
+        @media (min-width: $breakpoint-lg) { @content; }
+    } @else if $breakpoint == xl {
+        @media (min-width: $breakpoint-xl) { @content; }
+    } @else if $breakpoint == xxl {
+        @media (min-width: $breakpoint-xxl) { @content; }
+    }
+}
+
+/* Flexbox mixins */
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Text truncation */
+@mixin text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin multi-line-truncate($lines) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Button mixins */
+@mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $border-radius-md;
+    font-weight: $font-weight-medium;
+    transition: all $transition-normal;
+    cursor: pointer;
+    border: 2px solid transparent;
+    text-align: center;
+    
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+@mixin button-primary {
+    @include button-base;
+    background: $gradient-primary;
+    color: $white;
+    
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+    }
+    
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+@mixin button-outline {
+    @include button-base;
+    background: transparent;
+    border-color: $primary-color;
+    color: $primary-color;
+    
+    &:hover:not(:disabled) {
+        background: rgba($primary-color, 0.1);
+    }
+}
+
+@mixin button-ghost {
+    @include button-base;
+    background: transparent;
+    color: $gray-dark;
+    
+    &:hover:not(:disabled) {
+        background: $gray-lighter;
+    }
+}
+
+/* Card mixins */
+@mixin card-base {
+    background: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-sm;
+    transition: all $transition-normal;
+    overflow: hidden;
+    
+    &:hover {
+        box-shadow: $shadow-md;
+        transform: translateY(-4px);
+    }
+}
+
+/* Form mixins */
+@mixin form-input {
+    width: 100%;
+    padding: $spacing-md;
+    border: 1px solid $gray-light;
+    border-radius: $border-radius-md;
+    background: $white;
+    color: $dark-color;
+    transition: all $transition-fast;
+    
+    &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+    
+    &::placeholder {
+        color: $gray;
+    }
+}

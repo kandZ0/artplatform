@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Subscription Page
+   ========================================================================== */
+
+.page-subscription {
+    .subscription-container {
+        padding: 30px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .subscription-header {
+        text-align: center;
+        margin-bottom: 50px;
+        
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    }
+    
+    .current-subscription {
+        background: $gradient-primary;
+        color: $white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 50px;
+        
+        h2 {
+            color: $white;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+    }
+    
+    .current-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-bottom: 25px;
+    }
+    
+    .current-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .tier-badge {
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        backdrop-filter: blur(10px);
+        
+        &.tier-free {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        &.tier-premium {
+            background: linear-gradient(135deg, rgba(255, 154, 0, 0.3), rgba(255, 94, 98, 0.3));
+        }
+        
+        &.tier-pro {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.3), rgba(54, 209, 220, 0.3));
+        }
+    }
+    
+    .status-info {
+        h3 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    }
+    
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+        
+        &.status-free {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        &.status-active {
+            background: #4caf50;
+        }
+        
+        &.status-expiring {
+            background: #ff9800;
+        }
+        
+        &.status-expired {
+            background: #f44336;
+        }
+    }
+    
+    .expiration {
+        margin: 0;
+        opacity: 0.9;
+    }
+    
+    .current-balance {
+        text-align: right;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .balance-label {
+        font-size: 14px;
+        opacity: 0.9;
+        margin-bottom: 10px;
+    }
+    
+    .balance-amount {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    
+    .current-features {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        
+        h4 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+        }
+    }
+    
+    .features-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        font-size: 14px;
+    }
+    
+    .no-features {
+        margin: 0;
+        opacity: 0.9;
+    }
+    
+    .plans-section {
+        margin-bottom: 60px;
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 32px;
+        }
+    }
+    
+    .section-description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 40px;
+        font-size: 18px;
+    }
+    
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .plan-card {
+        background: $white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        position: relative;
+        transition: transform 0.3s ease;
+        
+        &:hover {
+            transform: translateY(-10px);
+        }
+        
+        &.popular {
+            border: 2px solid $primary-color;
+        }
+        
+        &.current {
+            border: 2px solid #4caf50;
+        }
+    }
+    
+    .current-badge,
+    .popular-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        z-index: 1;
+    }
+    
+    .current-badge {
+        background: #4caf50;
+        color: $white;
+    }
+    
+    .popular-badge {
+        background: $primary-color;
+        color: $white;
+    }
+    
+    .plan-header {
+        padding: 30px;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+        
+        h3 {
+            margin: 0 0 15px 0;
+            font-size: 24px;
+            color: #333;
+        }
+    }
+    
+    .plan-price {
+        font-size: 36px;
+        font-weight: bold;
+        color: $primary-color;
+        
+        .period {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+    }
+    
+    .plan-card.popular .plan-price {
+        color: $primary-color;
+    }
+    
+    .plan-features {
+        padding: 30px;
+        
+        .feature-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+            &.disabled {
+                opacity: 0.5;
+                
+                .feature-icon {
+                    color: #999;
+                }
+            }
+        }
+        
+        .feature-text {
+            color: #333;
+        }
+    }
+    
+    .plan-footer {
+        padding: 0 30px 30px;
+    }
+    
+    .history-section {
+        margin-bottom: 60px;
+        
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+    }
+    
+    .history-table-container {
+        overflow-x: auto;
+    }
+    
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: $white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        
+        thead {
+            background: #f8f9fa;
+        }
+        
+        th {
+            padding: 20px;
+            text-align: left;
+            color: #333;
+            font-weight: 600;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+    }
+    
+    .tier-badge-small {
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+        
+        &.tier-free {
+            background: #f8f9fa;
+            color: #666;
+        }
+        
+        &.tier-premium {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+        
+        &.tier-pro {
+            background: #f3f4ff;
+            color: $primary-color;
+        }
+    }
+    
+    .faq-section {
+        background: $white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+    }
+    
+    .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .faq-item {
+        padding: 25px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        
+        h4 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 18px;
+        }
+        
+        p {
+            margin: 0;
+            color: #666;
+            line-height: 1.6;
+        }
+    }
+    
+    .selected-plan {
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .duration-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .duration-option {
+        border: 2px solid #f0f0f0;
+        border-radius: 10px;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            border-color: $primary-color;
+            background: #f8f9fa;
+        }
+        
+        input[type="radio"] {
+            display: none;
+            
+            &:checked + .option-content {
+                color: $primary-color;
+                
+                .option-title {
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+    
+    .option-content {
+        text-align: center;
+    }
+    
+    .option-title {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #333;
+    }
+    
+    .option-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #4caf50;
+    }
+    
+    .summary {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+    
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        color: #666;
+        
+        &.total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #e0e0e0;
+        }
+    }
+    
+    .balance-check {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e0e0e0;
+        
+        p {
+            margin: 5px 0;
+            color: #333;
+        }
+    }
+}
